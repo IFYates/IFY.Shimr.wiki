@@ -1,0 +1,11 @@
+This page lists the breaking changes introduced between versions.
+
+### v1.5.0
+* Dropped direct support for .NET Core 3.1, as the .NET Standard 2.1 library is sufficient.
+
+### v1.4.2
+* `IsConstructor` property on `StaticShimAttribute` is now obsolete and will be removed in a future release, in favour of the explicit `ConstructorShimAttribute`.
+
+### v1.4.0
+* Dropped the `ShimAttribute` and limits `TypeShimAttribute` to parameters only.
+If the return type of a shimmed member does not match the implementation member, it must be an interface that can be auto-shimmed.
