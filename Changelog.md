@@ -1,3 +1,7 @@
+### v1.6.0
+Able to add methods/properties to shims.
+Can override shim method/property from underlying implementation.
+
 ### v1.5.0
 Support implemented interface methods.
 Support for shimming generic methods.
