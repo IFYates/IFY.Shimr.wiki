@@ -1,3 +1,7 @@
+### v1.6.1
+Property and field overrides/adds can be done with methods.
+MissingMemberException instead of InvalidCastException thrown for unmatched shim members.
+
 ### v1.6.0
 Able to add methods/properties to shims.
 Can override shim method/property from underlying implementation.

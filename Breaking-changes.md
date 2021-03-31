@@ -1,5 +1,8 @@
 This page lists the breaking changes introduced between versions.
 
+### v1.6.1
+* `MissingMemberException` instead of `InvalidCastException` thrown for unmatched shim members.
+
 ### v1.5.0
 * Dropped direct support for .NET Core 3.1, as the .NET Standard 2.1 library is sufficient.
 
