@@ -1,6 +1,6 @@
-Welcome to the Shimterface wiki!
+Welcome to the Shimr wiki!
 
-Start with the [project README](https://github.com/IanYates83/Shimterface/blob/master/README.md) for an overview of the library.  
+Start with the [project README](https://github.com/IFYates/IFY.Shimr/blob/master/README.md) for an overview of the library.  
 This wiki will eventually cover individual features and detailed examples.
 
 ## Featureset
@@ -36,7 +36,7 @@ ITest asFacade = new TestClass().Shim<ITest>();
 If `TestClass` does not contain all of the items in `ITest`, this will fail. The converse is not true; just like a normal class-interface relationship.
 
 ## Renaming Members
-The proxy/facade patterns can also make it easier to unify different implementations. _Shimterface_ can help by enabling renaming of implementation members using the `ShimAttribute`.
+The proxy/facade patterns can also make it easier to unify different implementations. _Shimr_ can help by enabling renaming of implementation members using the `ShimAttribute`.
 
 ```C#
 public class TestClass {
@@ -51,7 +51,7 @@ public interface IFacadeClass {
 ```
 
 ### Fields
-_Shimterface_ will allow you to define a property in your proxy to cover a field in the implementation:
+_Shimr_ will allow you to define a property in your proxy to cover a field in the implementation:
 ```C#
 public class TestClass {
     public string Name;
@@ -84,12 +84,12 @@ public interface IClassConverter {
 ```
 
 If the return type of the interface member is not the true return type of the method being proxied, it must be an interface that the return value will be auto-shimmed to.
-The `TypeShimAttribute` on the parameter specifies the true type of the parameter in the method being proxied. The interface type will be unshimmed to the original type when passed in. Note that the passed in object must also implement `IShim` (all _Shimterface_ shims will do this) in order to be returned to the original class parameter type.
+The `TypeShimAttribute` on the parameter specifies the true type of the parameter in the method being proxied. The interface type will be unshimmed to the original type when passed in. Note that the passed in object must also implement `IShim` (all _Shimr_ shims will do this) in order to be returned to the original class parameter type.
 
 These concepts can automatically be applied to arrays and direct `IEnumerable<?>` usages.
 
 ### Static members
-For situations where you need to proxy static members, _Shimterface_ provides a `ShimBuilder.Create<>()` method and the `StaticShimAttribute`. This allows for using proxies around static methods at runtime, but creating instance mocks at test.
+For situations where you need to proxy static members, _Shimr_ provides a `ShimBuilder.Create<>()` method and the `StaticShimAttribute`. This allows for using proxies around static methods at runtime, but creating instance mocks at test.
 A shim interface **cannot** contain a mix of static and instance member shims, but can contain static methods proxied from different types.
 
 ```C#
@@ -133,7 +133,7 @@ public interface IStaticTest {
 ```
 
 ### Constructors
-As with static methods, _Shimterface_ allows you to call instance constructors from a static factory based on arguments, where the name of the factory method is unchecked and the return type is assumed to be the constructor provider or a shim of it.
+As with static methods, _Shimr_ allows you to call instance constructors from a static factory based on arguments, where the name of the factory method is unchecked and the return type is assumed to be the constructor provider or a shim of it.
 Since constructors are treated like static members, they can be mixed in the same interface.
 
 ```C#
@@ -168,7 +168,7 @@ public interface ITestFactory {
 ```
 
 ### Implemented interface members
-As _Shimterface_ shims are normal interfaces, implemented members work as normal.
+As _Shimr_ shims are normal interfaces, implemented members work as normal.
 
 ```C#
 public interface ITestShim {
