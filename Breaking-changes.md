@@ -1,5 +1,11 @@
 This page lists the breaking changes introduced between versions.
 
+### v2.0.0
+* Project renamed to **Shimr**; namespace root changed to `IFY.Shimr`
+
+### v1.6.9
+* `ShimBuilder.Shim` methods are no longer extension methods - add a reference to the `Shimterface.Extensions` to get the extension methods
+
 ### v1.6.1
 * `MissingMemberException` instead of `InvalidCastException` thrown for unmatched shim members.
 
