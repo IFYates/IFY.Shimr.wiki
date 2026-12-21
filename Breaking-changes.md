@@ -1,5 +1,9 @@
 This page lists the breaking changes introduced between versions.
 
+### v3.0.0
+* With the introduction of full source-generated shims, some dynamic shim functionality has changed:
+  * `ToString` is now automatically implemented if the interface does not provide an alternative
+
 ### v2.0.0
 * Project renamed to **Shimr**; namespace root changed to `IFY.Shimr`.
 * Global `object` extension methods are now in namespace `IFY.Shimr.Extensions`, to reduce namespace poisoning.
